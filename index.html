@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+
+  <!-- Шапка со счётчиком и фильтром -->
+  <header class="header">
+    <h1>Каталог товаров</h1>
+    <div class="controls">
+      <span>В избранном: <strong id="favorites-count">0</strong></span>
+      <label>
+        <input type="checkbox" id="favorites-only">
+        Только избранное
+      </label>
+    </div>
+  </header>
+
+  <!-- Сообщение для пустого списка (изначально скрыто) -->
+  <p id="empty-message" class="hidden">В избранном пока пусто</p>
+
+  <!-- Контейнер с карточками товаров -->
+  <main class="catalog">
+    <article class="product-card">
+      <h2>Беспроводные наушники</h2>
+      <p>Цена: 4 500 ₽</p>
+      <button type="button" class="favorite-button" aria-label="Добавить в избранное">🤍</button>
+    </article>
+
+    <article class="product-card">
+      <h2>Механическая клавиатура</h2>
+      <p>Цена: 7 200 ₽</p>
+      <button type="button" class="favorite-button" aria-label="Добавить в избранное">🤍</button>
+    </article>
+
+    <article class="product-card">
+      <h2>Игровая мышь</h2>
+      <p>Цена: 3 100 ₽</p>
+      <button type="button" class="favorite-button" aria-label="Добавить в избранное">🤍</button>
+    </article>
+  </main>
+
+  <script>
+    const filterCheckbox = document.querySelector("#favorites-only");
+    const countElement = document.querySelector("#favorites-count");
+    const emptyMessage = document.querySelector("#empty-message");
+    const cards = document.querySelectorAll(".product-card");
+
+    function updateFavoritesState() {
+      let favoritesCount = 0;
+      const isFilterActive = filterCheckbox.checked;
+
+      cards.forEach((card) => {
+        const isFavorite = card.classList.contains("is-favorite");
+
+        if (isFavorite) {
+          favoritesCount++;
+        }
+
+        if (isFilterActive && !isFavorite) {
+          card.classList.add("hidden");
+        } else {
+          card.classList.remove("hidden");
+        }
+      });
+
+      countElement.textContent = favoritesCount;
+
+      if (isFilterActive && favoritesCount === 0) {
+        emptyMessage.classList.remove("hidden");
+      } else {
+        emptyMessage.classList.add("hidden");
+      }
+    }
+
+    cards.forEach((card) => {
+      const favoriteButton = card.querySelector(".favorite-button");
+
+      favoriteButton.addEventListener("click", () => {
+        const isNowFavorite = card.classList.toggle("is-favorite");
+        favoriteButton.textContent = isNowFavorite ? "❤️" : "🤍";
+        updateFavoritesState();
+      });
+    });
+
+    filterCheckbox.addEventListener("change", updateFavoritesState);
+  </script>
+</main>
+</body>
+</html>
